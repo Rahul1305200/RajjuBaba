@@ -35,8 +35,8 @@
     Brief's own button labels: "Read more", "Visit Shop", "View All".
 
   Section IDs: #home #about #music #shop #tour #coffee #contact
-  Menu: one item per section (7), each smooth-scrolls; desktop sidebar also
-  keeps the live menu's Cart link, mobile has a cart icon in the bar.
+  Menu: one item per section (7), each smooth-scrolls; mobile has a cart
+  icon in the bar.
   In WordPress use Custom Links "/#about" etc. so they work from every page.
 
   Live data: #shop ← /wp-json/wc/store/v1/products, #tour ← /wp-json/wp/v2/posts.
@@ -244,7 +244,7 @@ body.nav-open { overflow: hidden; }
     padding: 28px 0; overflow-y: auto;
   }
   .site-branding { padding: 0 25px; height: auto; }
-  .header-actions { display: none; }  /* desktop: Cart is in the sidebar menu */
+  .header-actions { display: none; }  /* desktop: no cart in the sidebar */
   .section-nav { display: none; }
   .site-title { font-size: 28px; }
   .menu-toggle { display: none; }
@@ -715,7 +715,6 @@ body.nav-open { overflow: hidden; }
       <li><a href="#about"   data-section="about">About</a></li>
       <li><a href="#music"   data-section="music">Latest Music</a></li>
       <li><a href="#shop"    data-section="shop">Buy my Music</a></li>
-      <li><a href="https://rajjubaba.com/cart/">Cart</a></li>  <!-- desktop sidebar only, as on the live menu -->
       <li><a href="#tour"    data-section="tour">Tour dates &amp; Blog</a></li>
       <li><a href="#coffee"  data-section="coffee">Buy me a coffee</a></li>
       <li><a href="#contact" data-section="contact">Contact</a></li>
