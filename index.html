@@ -455,6 +455,82 @@ body.nav-open { overflow: hidden; }
   .site-title { padding: 6px 0; }
 }
 
+/* ============================================================================
+   ROUND 2 – SPACING SCALE + HOVER EFFECTS (typography unchanged)
+   Spacing scale: 8 / 16 / 24 / 32 / 48 / 64 / 96px
+   ========================================================================== */
+:root { --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px; --sp-5: 48px; --sp-6: 64px; --sp-7: 96px; }
+
+/* Section rhythm: 64px mobile / 96px desktop above and below every section */
+.section { padding: var(--sp-6) 0; }
+.section-heading { padding-bottom: var(--sp-4); }
+.section__cta { margin-top: var(--sp-5); }
+@media (min-width: 1024px) {
+  .section { padding: var(--sp-7) 0; }
+  .section-heading { padding-bottom: var(--sp-5); }
+}
+/* Readable paragraphs (~680px) */
+.music .section__inner > p, .coffee__grid p, .contact .section__inner > p { max-width: 680px; }
+.music .section__inner > p { margin-left: auto; margin-right: auto; }
+/* Even gaps */
+.video { margin: var(--sp-5) 0 var(--sp-4); }
+.buttons { gap: var(--sp-2); }
+.contact .buttons { margin: var(--sp-4) 0 var(--sp-5); }
+.products { gap: var(--sp-4) var(--sp-2); }
+@media (min-width: 1024px) { .products { gap: var(--sp-5) var(--sp-3); } }
+.post { padding: var(--sp-4); margin: 0 0 var(--sp-3); }
+.post .entry-summary, .post .more-link { margin-top: var(--sp-3); }
+@media (min-width: 1024px) { .post { padding: var(--sp-5); margin: 0 0 var(--sp-4); } }
+.wpforms-field { padding: 12px 0; }
+.wpforms-submit { margin-top: var(--sp-2); }
+@media (min-width: 1024px) {
+  .about__grid, .coffee__grid { gap: var(--sp-6); }
+}
+
+/* ---------- Hover effects ---------- */
+/* Buttons: smooth fill from the left + a small press */
+.button {
+  background-image: linear-gradient(#6a6a6a, #6a6a6a); background-repeat: no-repeat;
+  background-size: 0% 100%; background-position: left center;
+  transition: background-size .35s cubic-bezier(.2,.7,.2,1), color .3s ease, box-shadow .3s ease, transform .15s ease;
+}
+.button:hover, .button:focus-visible { background-color: var(--c-accent); background-image: linear-gradient(#6a6a6a, #6a6a6a); background-repeat: no-repeat; background-position: left center; background-size: 100% 100%; color: #fff; }
+.button--outline { background-image: linear-gradient(#222, #222); }
+.button--outline:hover, .button--outline:focus-visible { background-color: transparent; background-image: linear-gradient(#222, #222); color: var(--c-accent); }
+.button:active { transform: scale(.97); }
+
+/* Shop cards: lift, image zoom, "Add to cart" slides up (desktop with a mouse) */
+.product { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+.product:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+@media (hover: hover) and (min-width: 1024px) {
+  .product .button { transform: translateY(12px); opacity: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s ease, background-size .35s ease, color .3s ease; }
+  .product:hover .button, .product:focus-within .button { transform: none; opacity: 1; }
+}
+
+/* Blog: amber edge + arrow nudges right */
+.post { transition: border-color .3s ease, background-color .3s ease; }
+.post:hover { border-color: rgba(242,177,4,.6); background-color: rgba(255,255,255,.04); }
+.more-link .ring svg { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.more-link:hover .ring svg, .more-link:focus-visible .ring svg { transform: translateX(3px); }
+
+/* Menu: sliding amber underline (current section keeps it) */
+.menu a { display: inline-block; position: relative; }
+.menu a::after, .section-nav a::after {
+  content: ""; position: absolute; left: 25px; right: 25px; bottom: 8px; height: 2px;
+  background: var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.section-nav a { position: relative; }
+.section-nav a::after { left: 0; right: 0; bottom: 6px; }
+.menu a:hover::after, .menu a:focus-visible::after, .menu a.is-current::after,
+.section-nav a:hover::after, .section-nav a.is-current::after { transform: scaleX(1); }
+@media (max-width: 1023px) { .menu a::after { left: var(--gutter); right: var(--gutter); } }
+
+/* Video: thumbnail brightens, play button grows */
+.video img { filter: brightness(.82); transition: filter .35s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.video:hover img { filter: brightness(1); transform: scale(1.02); }
+.video__play .disc { transition: background .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+.video__play:hover .disc, .video__play:focus-visible .disc { transform: scale(1.12); background: #f00; }
+
 @media (prefers-reduced-motion: reduce) {
   .reveal, .custom-header__content > * { opacity: 1 !important; transform: none !important; }
 }
