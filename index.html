@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rajju Baba – Psychedelic Trance Producer</title>
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://rajjubaba.com/">
+<link rel="icon" href="https://rajjubaba.com/wp-content/uploads/2020/09/cropped-RaJJu-Baba-logo-300x300.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rajju Baba – Psychedelic Trance Producer">
+<meta property="og:url" content="https://rajjubaba.com/">
+<meta property="og:image" content="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png">
+
+<!--
+  ============================================================================
+  RAJJUBABA.COM – ONE-PAGE SCROLL HOMEPAGE
+  ============================================================================
+  The new homepage: seven PREVIEW sections, each linking to its existing page.
+  No existing page is moved, removed or changed.
+
+  Look = the live Chique Music theme, measured on 16 Dec 2026:
+    widths, spacing, type sizes, buttons, cards and footer all copy the
+    theme's computed values (see DESIGN SYSTEM below). Nothing restyled.
+
+  Content = word for word from the live site:
+    Hero     site title + tagline; genre line from /about/; latest post title
+    About    /about/ text, image and genre line
+    Music    post "New Track 'Trance Devotion' with 4K Visuals"
+    Shop     WooCommerce products as on /shop/
+    Blog     latest posts as on the current homepage blog
+    Coffee   product "Buy me a coffee"
+    Contact  /contact/ title, text and form fields; /about/ social buttons
+    Footer   theme footer line
+    Brief's own button labels: "Read more", "Visit Shop", "View All".
+
+  Section IDs: #home #about #music #shop #tour #coffee #contact
+  Menu: one item per section (7), each smooth-scrolls; desktop sidebar also
+  keeps the live menu's Cart link, mobile has a cart icon in the bar.
+  In WordPress use Custom Links "/#about" etc. so they work from every page.
+
+  Live data: #shop ← /wp-json/wc/store/v1/products, #tour ← /wp-json/wp/v2/posts.
+  Cards in the HTML are a snapshot + fallback.
+  Live-site step: turn on WebP delivery (e.g. "Converter for Media").
+  ============================================================================
+-->
+
+<link rel="preconnect" href="https://rajjubaba.com">
+<link rel="stylesheet" href="https://rajjubaba.com/wp-content/fonts/97f2a3f64f8b8c270bb2d7ed7c3b4be6.css">
+<script>
+  /* Off-domain previews can't load the theme's font files (no CORS). */
+  if (!/(^|\.)rajjubaba\.com$/.test(location.hostname)) {
+    var gf = document.createElement("link");
+    gf.rel = "stylesheet";
+    gf.href = "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Roboto+Condensed:wght@400;600;700&family=Titillium+Web:wght@600;700&display=swap";
+    document.head.appendChild(gf);
+  }
+</script>
+
+<link rel="preload" as="image" media="(max-width: 767px)" href="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-666x937.png" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w, https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w" imagesizes="(min-width: 1024px) calc(100vw - 250px), 100vw" fetchpriority="high">
+
+<style>
+/* ============================================================================
+   DESIGN SYSTEM – the live Chique Music theme's computed values
+   (desktop 1280px / mobile 390px, 16 Dec 2026)
+   ========================================================================== */
+:root {
+  /* Colour */
+  --c-bg:        #000000;  /* body                                   */
+  --c-media:     #2d2d2d;  /* .custom-header behind the image, fields */
+  --c-footer:    #1d1d1d;  /* #colophon                              */
+  --c-heading:   #ffffff;  /* titles, menu links                     */
+  --c-text:      #999999;  /* body copy, .entry-meta, .site-info     */
+  --c-accent:    #f2b104;  /* current menu item, buttons, .sticky-label */
+  --c-ink:       #020202;  /* text on amber                          */
+  --c-price:     #958e09;  /* WooCommerce .price                     */
+  --c-line:      rgba(255,255,255,.1);
+  --c-error:     #ff6b6b;
+  --g-wp-button: linear-gradient(135deg, rgb(6,147,227) 0%, rgb(155,81,224) 100%); /* post's buttons */
+
+  /* Type */
+  --f-brand: "Titillium Web", sans-serif;     /* .site-title, menu, page titles */
+  --f-head:  "Roboto Condensed", sans-serif;  /* section/entry titles, buttons  */
+  --f-body:  "Open Sans", sans-serif;         /* body, meta, footer             */
+
+  /* Layout */
+  --sidebar-w:  250px;   /* #masthead (desktop)               */
+  --content-w:  940px;   /* #primary max-width                */
+  --gutter:     30px;    /* mobile side margin                */
+  --topbar-h:   80px;    /* #masthead (mobile)                */
+  --strip-h:    46px;    /* mobile section-link strip      */
+  --header-h:   calc(var(--topbar-h) + var(--strip-h) + env(safe-area-inset-top, 0px));
+  --section-top: 63px;   /* #content padding-top (desktop)    */
+  --dur: .2s;
+}
+
+/* ============================================================================
+   BASE (theme body: Open Sans 18px / 1.75, #999 on #000)
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+@media (min-width: 1024px) { html { scroll-padding-top: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body { margin: 0; background: var(--c-bg); color: var(--c-text); font: 400 18px/1.75 var(--f-body); -webkit-font-smoothing: antialiased; }
+img, iframe { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; color: var(--c-heading); }
+p { margin: 0 0 1.75em; }
+p:last-child { margin-bottom: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.prose a:not(.button) { color: var(--c-heading); text-decoration: underline; text-underline-offset: 3px; }
+.prose a:not(.button):hover { color: var(--c-accent); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; background: var(--c-accent); color: var(--c-ink); font: 700 14px/1 var(--f-head); padding: 14px 18px; }
+.skip-link:focus { top: 16px; }
+
+/* ============================================================================
+   THEME COMPONENTS
+   ========================================================================== */
+/* .section-heading-wrapper + .section-title: centred, 39px (32px mobile) */
+.section-heading { max-width: 740px; margin: 0 auto; padding: 0 var(--gutter) 28px; text-align: center; }
+.section-heading h2 { font: 700 32px/1.3 var(--f-head); }
+@media (min-width: 1024px) {
+  .section-heading { padding-bottom: 35px; }
+  .section-heading h2 { font-size: 39px; }
+}
+
+/* .button – amber pill, Roboto Condensed 18px/700, uppercase, letter-spacing 1px */
+.button {
+  display: inline-block; border: 0; border-radius: 32px; cursor: pointer;
+  background: var(--c-accent); color: var(--c-ink);
+  font: 700 18px/31.5px var(--f-head); letter-spacing: 1px; text-transform: uppercase; text-align: center;
+  padding: 14px 41px; transition: all .3s ease-in-out;
+}
+.button:hover, .button:focus-visible { background: #6a6a6a; color: #fff; }
+/* wp-block-button with the post's gradient (Trance Devotion buttons) */
+.button--gradient { background: var(--g-wp-button); color: #fff; text-transform: none; letter-spacing: 0; }
+.button--gradient:hover, .button--gradient:focus-visible { background: var(--g-wp-button); color: #fff; opacity: .85; }
+/* wp-block-button is-style-outline (About page social buttons) */
+.button--outline { background: transparent; color: var(--c-accent); box-shadow: inset 0 0 0 2px var(--c-accent); }
+.button--outline:hover, .button--outline:focus-visible { background: #222; color: var(--c-accent); box-shadow: none; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.buttons .button { min-width: 190px; }
+.buttons--vertical { flex-direction: column; align-items: center; }
+
+/* .more-link – "Continue reading" + 40px amber ring with › */
+.more-link { display: inline-flex; align-items: center; color: var(--c-heading); font: 700 18px/30px var(--f-head); text-transform: capitalize; }
+.more-link .ring {
+  width: 40px; height: 40px; margin-left: 14px; border: 2.8px solid var(--c-accent); border-radius: 50%;
+  display: grid; place-items: center; transition: background var(--dur), color var(--dur);
+}
+.more-link { transition: color .3s ease-in-out; }
+.more-link .ring svg { width: 14px; height: 14px; }
+.more-link:hover, .more-link:focus-visible { color: var(--c-accent); }
+
+/* .sticky-label – "Featured" */
+.sticky-label {
+  display: inline-block; margin-bottom: 14px; padding: 0 20px 0 23px;
+  background: var(--c-accent); color: var(--c-ink);
+  font: 600 14px/26px var(--f-head); letter-spacing: .7px; text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+}
+
+/* .entry-meta – Open Sans 14px/21px #999 */
+.entry-meta { margin-top: 14px; font: 400 14px/21px var(--f-body); color: var(--c-text); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.entry-meta .author { text-transform: capitalize; }
+
+/* Search – theme .search-field */
+.search-form { position: relative; }
+.search-form input {
+  width: 100%; border: 1px solid transparent; border-radius: 30px; background: var(--c-media);
+  color: rgba(255,255,255,.6); font: 400 16px/1.5 var(--f-head); padding: 9px 45px 9px 21px;
+}
+.search-form input::placeholder { color: rgba(255,255,255,.6); opacity: 1; }
+.search-form input:focus { outline: none; border-color: var(--c-accent); }
+.search-form button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; background: none; color: var(--c-heading); cursor: pointer; display: grid; place-items: center; }
+.search-form button svg { width: 17px; height: 17px; }
+
+/* ============================================================================
+   HEADER – mobile: 80px bar (sticky, per the brief); desktop: 250px sidebar
+   ========================================================================== */
+.site-header {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; align-content: flex-start;
+  padding: env(safe-area-inset-top, 0px) var(--gutter) 0; background: var(--c-bg);
+}
+.site-branding { display: flex; flex-direction: column; justify-content: center; height: var(--topbar-h); }
+.site-title { font: 700 24px/1.31 var(--f-brand); text-transform: uppercase; color: var(--c-heading); }
+.site-description { font: 400 13px/1.62 var(--f-head); color: var(--c-heading); }
+
+.menu-toggle { width: 45px; height: 53px; padding: 10px; background: none; border: 0; color: var(--c-heading); cursor: pointer; display: grid; place-items: center; }
+.menu-toggle svg { width: 24px; height: 24px; }
+.header-actions { display: flex; align-items: center; gap: 2px; height: var(--topbar-h); }
+.cart-link { position: relative; width: 44px; height: 44px; display: grid; place-items: center; color: var(--c-heading); transition: color .3s ease-in-out; }
+.cart-link:hover, .cart-link:focus-visible { color: var(--c-accent); }
+.cart-link svg { width: 24px; height: 24px; }
+.cart-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--c-accent); color: var(--c-ink); font: 700 11px/18px var(--f-head); text-align: center; }
+.cart-count[hidden] { display: none; }
+.added_to_cart { display: block; margin-top: 10px; font: 700 15px/1.4 var(--f-head); color: var(--c-accent); text-decoration: underline; }
+.menu-toggle .i-close, .menu-toggle[aria-expanded="true"] .i-search { display: none; }
+.menu-toggle[aria-expanded="true"] .i-close { display: block; }
+/* Mobile/tablet: the open panel holds search only (the strip already shows the menu) */
+@media (max-width: 1023px) {
+  .main-navigation .menu { display: none; }
+  .main-navigation.is-open { background: rgba(0,0,0,.94); padding-top: 24px; }
+  .main-navigation .nav-foot { margin-top: 0; padding-top: 0; }
+}
+
+.site-header { scrollbar-width: none; }
+.site-header::-webkit-scrollbar { display: none; }
+/* Mobile/tablet: section links always visible under the bar (brief: menu stays visible) */
+.section-nav {
+  flex: 0 0 calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
+  height: var(--strip-h); display: flex; align-items: center; gap: 22px;
+  overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--c-line);
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.section-nav::-webkit-scrollbar { display: none; }
+.section-nav a { flex: none; white-space: nowrap; padding: 12px 0; font: 600 15px/1 var(--f-brand); color: var(--c-heading); transition: color .3s ease-in-out; }
+.section-nav a:hover, .section-nav a.is-current { color: var(--c-accent); }
+.main-navigation { display: none; }
+.main-navigation.is-open {
+  display: flex; flex-direction: column; position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+  background: var(--c-bg); overflow-y: auto; padding: 14px 0 calc(28px + env(safe-area-inset-bottom));
+}
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu a {
+  display: block; padding: 14px var(--gutter);
+  font: 600 18px/31.5px var(--f-brand); color: var(--c-heading); transition: color var(--dur);
+}
+.menu a:hover, .menu a:focus-visible, .menu a.is-current { color: var(--c-accent); }
+.nav-foot { margin-top: auto; padding: 28px var(--gutter) 0; }
+body.nav-open { overflow: hidden; }
+
+@media (min-width: 1024px) {
+  .site-header {
+    position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w); height: 100vh;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    padding: 28px 0; overflow-y: auto;
+  }
+  .site-branding { padding: 0 25px; height: auto; }
+  .header-actions { display: none; }  /* desktop: Cart is in the sidebar menu */
+  .section-nav { display: none; }
+  .site-title { font-size: 28px; }
+  .menu-toggle { display: none; }
+  .main-navigation, .main-navigation.is-open {
+    display: flex; flex-direction: column; position: static; inset: auto; z-index: auto;
+    flex: 1; margin-top: 63px; padding: 0; background: none; overflow: visible;
+  }
+  .menu a { padding: 14px 25px; }
+  .nav-foot { padding: 28px 25px 0; }
+  .site-main, .site-footer { margin-left: var(--sidebar-w); }
+}
+
+/* ============================================================================
+   SECTIONS – the theme's single 940px column, 42px / 63px vertical rhythm
+   ========================================================================== */
+.section { padding: 42px 0; }
+.section__inner { max-width: var(--content-w); margin: 0 auto; padding: 0 var(--gutter); }
+.section__cta { margin-top: 42px; text-align: center; }
+@media (min-width: 1024px) {
+  .section { padding: var(--section-top) 0; scroll-margin-top: 0; }
+  .section__inner { padding: 0; }
+}
+
+/* ---------- #home – theme .custom-header: full screen, #2d2d2d, 100px padding ---------- */
+.custom-header {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: calc(100svh - var(--header-h)); padding: 100px var(--gutter);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--c-media);
+}
+.custom-header__media { position: absolute; inset: 0; z-index: -2; }
+.custom-header__media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 20%; }
+.custom-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0,0,0,.45); }
+.custom-header h1 { font: 700 32px/1.3 var(--f-brand); text-transform: uppercase; }
+.custom-header .tagline { margin: 7px 0 0; font: 400 18px/1.75 var(--f-head); color: var(--c-heading); }
+.custom-header .genres { margin: 0; font-size: 14px; color: var(--c-heading); opacity: .8; }
+.custom-header .more-link { margin-top: 28px; text-transform: none; }
+@media (min-width: 1024px) {
+  .custom-header { min-height: 100vh; scroll-margin-top: 0; }
+  .custom-header h1 { font-size: 39px; }
+}
+
+/* Scroll cue – theme .scroll-down (Open Sans 12px, 2px spacing), animated mouse */
+.scroll-down {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+  font: 400 12px/21px var(--f-body); letter-spacing: 2px; text-transform: uppercase; color: var(--c-heading);
+}
+.scroll-down:hover, .scroll-down:focus-visible { color: var(--c-accent); }
+.scroll-down .mouse { position: relative; width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; animation: cue-float 2.4s ease-in-out infinite; }
+.scroll-down .wheel { position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--c-accent); animation: cue-wheel 1.6s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes cue-wheel { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 70%, 100% { transform: translateY(11px); opacity: 0; } }
+@keyframes cue-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* ---------- #about – laid out like /about/: text, centred image, italic line ---------- */
+.about__image { margin: 42px auto 28px; width: 427px; max-width: 100%; }
+.about__genres { text-align: center; font-style: italic; }
+.about .section__cta { margin-top: 28px; }
+
+/* ---------- #music – laid out like the post: text, video, vertical buttons ---------- */
+.video { position: relative; aspect-ratio: 940 / 529; margin: 28px 0; background: var(--c-media); overflow: hidden; }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.video__play { position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; color: #fff; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 30%); display: grid; place-items: center; }
+.video__play:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -6px; }
+.video__title { position: absolute; left: 14px; right: 14px; top: 12px; text-align: left; font: 400 16px/1.4 var(--f-body); }
+.video__play .disc { width: 68px; height: 48px; border-radius: 12px; background: rgba(0,0,0,.75); display: grid; place-items: center; transition: background var(--dur); }
+.video__play:hover .disc, .video__play:focus-visible .disc { background: #f00; }
+.video__play .disc svg { width: 22px; height: 22px; }
+
+/* ---------- #shop – WooCommerce loop, as on /shop/ ---------- */
+.products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 42px .5%; text-align: center; }
+@media (min-width: 1200px) { .products { grid-template-columns: repeat(4, minmax(0,1fr)); } }  /* live: 2 cols until 75em */
+.product { position: relative; overflow: hidden; background-image: linear-gradient(#2d2d2d, #2d2d2d); }
+.product__link { display: block; color: var(--c-accent); text-decoration: underline; transition: all .3s ease-in-out; }
+.product img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 18px; transition: .5s; transform: scale(1); }
+.product img:hover { opacity: .85; }
+.product:hover img { transform: scale(1.05); }
+.product h3 { font: 700 18px/26.28px var(--f-head); padding: 9px 0; margin: 0; color: var(--c-heading); }
+.product .price { display: block; margin: 7px 0 7.7px; font: 400 15.4px/24px var(--f-body); color: var(--c-price); }
+.product .button { display: block; width: 100%; margin-top: 18px; padding: 14px 20px; }
+/* ---------- #tour – theme blog list: one column, text posts ---------- */
+.posts { list-style: none; margin: 0; padding: 0; }
+.post { padding: 35px; margin-bottom: 35px; }
+.post:last-child { margin-bottom: 0; }
+.post .entry-title { font: 700 30px/1.4 var(--f-head); }
+.post .entry-title a { transition: color .3s ease-in-out; }
+.post .entry-title a:hover { color: var(--c-accent); }
+.post .entry-summary { margin-top: 21px; }
+.post .more-link { margin-top: 21px; }
+@media (min-width: 1024px) {
+  .post { padding: 42px; margin: 0 40px 49px; }   /* theme article: 860px inside 940px */
+  .post .entry-title { font-size: 32px; }
+}
+
+/* ---------- #coffee – product: image, text, button ---------- */
+.coffee { text-align: center; }
+.coffee__image { margin: 0 auto 28px; width: 300px; max-width: 100%; }
+
+/* ---------- #contact – /contact/: text, WPForms form ---------- */
+.contact .buttons { justify-content: flex-start; margin: 28px 0 42px; }
+/* WPForms field + submit, as computed on /contact/ */
+.wpforms-field { padding: 10px 0; }
+.wpforms-field label { display: block; margin-bottom: 4px; font: 700 16px/1.3 var(--f-head); color: var(--c-text); }
+.wpforms-field label span { color: #ff0000; }
+.wpforms-field input, .wpforms-field textarea {
+  display: block; width: 60%; min-width: 260px; height: 38px; border: .8px solid #ccc; border-radius: 2px;
+  background: #fff; color: #333; font: 400 16px/1.3 var(--f-body); padding: 6px 10px;
+}
+.wpforms-field textarea { width: 100%; height: 120px; resize: vertical; }
+.wpforms-field input:focus, .wpforms-field textarea:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+.wpforms-field [aria-invalid="true"] { border-color: #d63637; }
+.field-error { margin: 6px 0 0; font: 400 14px/1.4 var(--f-body); color: #d63637; }
+.wpforms-submit { margin-top: 10px; padding: 10px 15px; border: .8px solid #ddd; border-radius: 0; background: #eee; color: #333; font: 700 18px/1.75 var(--f-body); cursor: pointer; }
+.wpforms-submit:hover, .wpforms-submit:focus-visible { background: #ddd; }
+.hp { position: absolute; left: -9999px; }
+@media (max-width: 600px) { .wpforms-field input { width: 100%; } }
+
+/* ---------- Footer – theme .site-info ---------- */
+.site-footer { background: var(--c-footer); padding: 28px var(--gutter) calc(28px + env(safe-area-inset-bottom)); }
+.site-info { padding: 7px 0; text-align: center; font: 300 16px/28px var(--f-body); color: var(--c-text); }
+.site-info a { color: var(--c-heading); }
+.site-info a:hover { color: var(--c-accent); }
+
+[aria-busy="true"] { opacity: .55; transition: opacity .3s; }
+
+/* ============================================================================
+   ENHANCEMENTS – same fonts, colours and components; more depth and motion.
+   All motion is transform/opacity only and switches off for reduced-motion.
+   ========================================================================== */
+/* Alternate bands for rhythm (theme surfaces) */
+.section--band { background: linear-gradient(180deg, #0b0b0b 0%, #111 100%); }
+
+/* Section titles get the theme's amber as a short underline */
+
+/* Hero: slow living zoom on the photo, text kept clear of the face */
+.custom-header__media img { animation: hero-drift 24s ease-in-out infinite alternate; transform-origin: 65% 30%; }
+@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
+.custom-header::before { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.85) 100%); }
+.custom-header { align-items: flex-end; padding-bottom: 130px; }
+.custom-header h1 { font-size: clamp(40px, 11vw, 56px); line-height: 1; letter-spacing: .02em; }
+.custom-header__content > * { opacity: 0; transform: translateY(16px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.custom-header__content > *:nth-child(2) { animation-delay: .12s; }
+.custom-header__content > *:nth-child(3) { animation-delay: .2s; }
+.custom-header__content > *:nth-child(4) { animation-delay: .28s; }
+.custom-header__content > *:nth-child(5) { animation-delay: .4s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@media (min-width: 1024px) {
+  .custom-header { align-items: center; justify-content: flex-start; text-align: left; padding-left: 7%; }
+  .custom-header::before { background: linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 38%, rgba(0,0,0,0) 65%), linear-gradient(180deg, transparent 75%, rgba(0,0,0,.7) 100%); }
+  .custom-header h1 { font-size: clamp(56px, 6vw, 92px); }
+  .custom-header__media img { object-position: 75% 20%; }
+}
+
+/* Scroll-in reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* About: image beside text on desktop, amber glow behind the art */
+.about__image { filter: drop-shadow(0 20px 50px rgba(242,177,4,.12)); }
+@media (min-width: 1024px) {
+  .about__grid { display: grid; grid-template-columns: 380px minmax(0,1fr); gap: 56px; align-items: center; }
+  .about__image { margin: 0; width: 100%; order: -1; }
+  .about__genres { text-align: left; }
+  .about .section__cta { text-align: left; }
+}
+
+/* Music: video framed with a soft amber glow */
+.video { box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(242,177,4,.25); border-radius: 6px; }
+.video__play .disc { transition: background var(--dur), transform var(--dur); }
+
+/* Blog: posts as quiet cards */
+.post { background: rgba(255,255,255,.025); border: 1px solid var(--c-line); border-radius: 6px; }
+
+
+/* Coffee: image beside text on desktop */
+.coffee__image { border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+@media (min-width: 768px) {
+  .coffee__grid { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 56px; align-items: center; text-align: left; }
+  .coffee__image { margin: 0; }
+  .coffee .section__cta { text-align: left; margin-top: 28px; }
+}
+
+/* ---------- Mobile fixes ---------- */
+@media (max-width: 767px) {
+  /* Hero: face in the top half, text in the bottom third */
+  .custom-header { padding: 60px 20px 104px; }
+  .custom-header__media img { object-position: 62% 0%; }
+  .custom-header h1 { font-size: 40px; }
+  .custom-header .tagline { font-size: 17px; margin-top: 4px; }
+  .custom-header .genres { font-size: 13px; }
+  .custom-header .more-link { display: inline; margin-top: 0; font-size: 16px; line-height: 1.5; }
+  .custom-header .more-link .ring { display: inline-grid; vertical-align: middle; width: 32px; height: 32px; margin-left: 8px; }
+  .custom-header__content .more-link { display: inline-block; margin-top: 20px; }
+  .scroll-down { bottom: 16px; gap: 6px; }
+  .scroll-down .mouse { width: 20px; height: 30px; }
+}
+@media (max-width: 600px) {
+  /* Shop: two narrow cards – keep "Add to cart" on one line */
+  .product .button { font-size: 14px; line-height: 24px; letter-spacing: .5px; padding: 10px 6px; white-space: nowrap; }
+  .product h3 { font-size: 16px; line-height: 22px; }
+  .site-title { padding: 6px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .custom-header__content > * { opacity: 1 !important; transform: none !important; }
+}
+
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- HEADER – the live menu + "Tour dates & Blog"; the theme's search box -->
+<header class="site-header" id="masthead">
+  <div class="site-branding">
+    <a class="site-title" href="#home">Rajju Baba</a>
+    <span class="site-description">Psychedelic Trance Producer</span>
+  </div>
+
+  <div class="header-actions">
+  <a class="cart-link" href="https://rajjubaba.com/cart/" aria-label="Cart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+    <span class="cart-count" id="cart-count" hidden>0</span>
+  </a>
+  <!-- Mobile: the section strip below is the menu; this button opens search -->
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Search">
+    <svg class="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  </div>
+
+  <nav class="main-navigation" id="site-navigation" aria-label="Primary Menu">
+    <ul class="menu">
+      <li><a href="#home"    data-section="home">Home</a></li>
+      <li><a href="#about"   data-section="about">About</a></li>
+      <li><a href="#music"   data-section="music">Latest Music</a></li>
+      <li><a href="#shop"    data-section="shop">Buy my Music</a></li>
+      <li><a href="https://rajjubaba.com/cart/">Cart</a></li>  <!-- desktop sidebar only, as on the live menu -->
+      <li><a href="#tour"    data-section="tour">Tour dates &amp; Blog</a></li>
+      <li><a href="#coffee"  data-section="coffee">Buy me a coffee</a></li>
+      <li><a href="#contact" data-section="contact">Contact</a></li>
+    </ul>
+    <div class="nav-foot">
+      <form class="search-form" role="search" method="get" action="https://rajjubaba.com/">
+        <label class="visually-hidden" for="s">Search for:</label>
+        <input type="search" id="s" name="s" placeholder="Search ...">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+    </div>
+  </nav>
+  <nav class="section-nav" id="section-nav" aria-label="Sections"></nav>
+</header>
+
+<main class="site-main" id="main">
+
+  <!-- #home – theme header media + site title, tagline, genre line, latest post -->
+  <section class="custom-header" id="home" aria-labelledby="hero-title">
+    <picture class="custom-header__media">
+      <source media="(max-width: 767px)" srcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-666x937.png">
+      <img src="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png"
+           srcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w,
+                   https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w"
+           sizes="(min-width: 1024px) calc(100vw - 250px), 100vw"
+           width="1253" height="937" alt="Rajju Baba" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="custom-header__content">
+      <h1 id="hero-title">Rajju Baba</h1>
+      <p class="tagline">Psychedelic Trance Producer</p>
+      <p class="genres"><em>Psytrance, Darkpsy &amp; Hitech / Hightech trance</em></p>
+      <a class="more-link" href="#music">New Track ‘Trance Devotion’ with 4K Visuals<span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+    </div>
+    <a class="scroll-down" href="#about" aria-label="Scroll to About"><span class="mouse" aria-hidden="true"><span class="wheel"></span></span><span aria-hidden="true">Scroll</span></a>
+  </section>
+
+  <!-- #about – /about/, word for word -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="section-heading"><h2 id="about-title">About</h2></div>
+    <div class="section__inner about__grid">
+      <div class="about__text">
+      <p>Rajju Baba is a psychedelic trance project from the mountains of Austria but with the soul of the mountains in Himachal Pradesh, India. ‘Him-Achal’ means home of the mountains. The vision is to spread the wisdom of Mystics, Gurus and wise men &amp; connect with the higher self through fast tempo trance music with guitar and other instruments Born &amp; brought up in Meerut, India. Rajat (Rajju Baba) moved to Austria to study &amp; pursue music and is currently a full time musician &amp; music teacher in Vienna. I’m a poet from Meerut living in Austria.</p>
+      <p class="about__genres">Psytrance, Darkpsy &amp; Hitech / Hightech trance</p>
+      <div class="section__cta"><a class="more-link" href="https://rajjubaba.com/about/">Read more<span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></div>
+      </div>
+      <img class="about__image" src="https://rajjubaba.com/wp-content/uploads/2026/12/Rajju-Baba-Avalogo-dark-765x1024.png"
+           srcset="https://rajjubaba.com/wp-content/uploads/2026/12/Rajju-Baba-Avalogo-dark-600x803.png 600w, https://rajjubaba.com/wp-content/uploads/2026/12/Rajju-Baba-Avalogo-dark-765x1024.png 765w"
+           sizes="(min-width: 1024px) 380px, 427px" width="765" height="1024" alt="" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- #music – the latest release post, word for word. New release: swap title, text, video id, buttons -->
+  <section class="section section--band music" id="music" aria-labelledby="music-title">
+    <div class="section-heading"><h2 id="music-title">New Track ‘Trance Devotion’ with 4K Visuals</h2></div>
+    <div class="section__inner prose">
+      <p>My new track ‘Trance Devotion’ is out on all platforms like Spotify, Soundcloud, Apple music etc. New 4k visuals on Youtube from <a href="https://www.instagram.com/tas.visuals/" target="_blank" rel="noopener">TAS</a>. Psytrance is a devotion, surrender yourself in trance.</p>
+      <div class="video" data-video-id="y1fW9pGTWDA">
+        <img src="https://i.ytimg.com/vi/y1fW9pGTWDA/sddefault.jpg"
+             srcset="https://i.ytimg.com/vi/y1fW9pGTWDA/mqdefault.jpg 320w, https://i.ytimg.com/vi/y1fW9pGTWDA/sddefault.jpg 640w, https://i.ytimg.com/vi/y1fW9pGTWDA/maxresdefault.jpg 1280w"
+             sizes="(min-width: 1024px) 940px, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <button class="video__play" type="button" aria-label="Play: Trance Devotion 🕉️ Spiritual Hitech Psytrance Darkpsy ✡️ Rajju Baba">
+          <span class="video__title" aria-hidden="true">Trance Devotion 🕉️ Spiritual Hitech Psytrance Darkpsy ✡️ Rajju Baba</span>
+          <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+      <ul class="buttons">
+        <li><a class="button button--outline" href="https://soundcloud.com/rajjubaba/trance-devotion-spiritual-hitech-psytrance" target="_blank" rel="noopener">Soundcloud</a></li>
+        <li><a class="button button--outline" href="https://open.spotify.com/track/4c9MReeHjBdLIp5PQpkwtz?si=de812d389eff4ecd" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a class="button button--outline" href="https://music.apple.com/ke/album/trance-devotion/1721260752?i=1721260753" target="_blank" rel="noopener">Apple Music</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- #shop – LIVE latest 4 products, cards as on /shop/ (snapshot = fallback) -->
+  <section class="section" id="shop" aria-labelledby="shop-title">
+    <div class="section-heading"><h2 id="shop-title">Buy my Music</h2></div>
+    <div class="section__inner">
+      <ul class="products" id="product-list">
+        <li class="product"><a class="product__link" href="https://rajjubaba.com/product/shiva-trance-raja/"><img src="https://rajjubaba.com/wp-content/uploads/2024/05/album-cover-Instagram-post-1-300x300.png" width="300" height="300" alt="Shiva Trance Raja" loading="lazy" decoding="async"><h3>Shiva Trance Raja</h3><span class="price">€ 3,99</span></a><a class="button" href="https://rajjubaba.com/shop/?add-to-cart=347" data-product-id="347" aria-label="Add to cart: “Shiva Trance Raja”">Add to cart</a></li>
+        <li class="product"><a class="product__link" href="https://rajjubaba.com/product/trance-devotion/"><img src="https://rajjubaba.com/wp-content/uploads/2023/12/Trance-Devotion-low-res-300x300.jpg" width="300" height="300" alt="Trance Devotion" loading="lazy" decoding="async"><h3>Trance Devotion</h3><span class="price">€ 3,99</span></a><a class="button" href="https://rajjubaba.com/shop/?add-to-cart=346" data-product-id="346" aria-label="Add to cart: “Trance Devotion”">Add to cart</a></li>
+        <li class="product"><a class="product__link" href="https://rajjubaba.com/product/pearl-beauty/"><img src="https://rajjubaba.com/wp-content/uploads/2023/03/My-project-1-2-300x300.jpg" width="300" height="300" alt="Pearl Beauty" loading="lazy" decoding="async"><h3>Pearl Beauty</h3><span class="price">€ 3,99</span></a><a class="button" href="https://rajjubaba.com/shop/?add-to-cart=255" data-product-id="255" aria-label="Add to cart: “Pearl Beauty”">Add to cart</a></li>
+        <li class="product"><a class="product__link" href="https://rajjubaba.com/product/last-life/"><img src="https://rajjubaba.com/wp-content/uploads/2023/03/My-project-1-2-300x300.jpg" width="300" height="300" alt="Last Life" loading="lazy" decoding="async"><h3>Last Life</h3><span class="price">€ 3,99</span></a><a class="button" href="https://rajjubaba.com/shop/?add-to-cart=254" data-product-id="254" aria-label="Add to cart: “Last Life”">Add to cart</a></li>
+      </ul>
+      <div class="section__cta"><a class="button" href="https://rajjubaba.com/shop/">Visit Shop</a></div>
+    </div>
+  </section>
+
+  <!-- #tour – LIVE latest 3 posts, styled as the current homepage blog list -->
+  <section class="section section--band" id="tour" aria-labelledby="tour-title">
+    <div class="section-heading"><h2 id="tour-title">Tour dates &amp; Blog</h2></div>
+    <div class="section__inner">
+      <ul class="posts" id="post-list">
+        <li class="post">
+          <span class="sticky-label">Featured</span>
+          <h3 class="entry-title"><a href="https://rajjubaba.com/my-main-studio/">My main Studio</a></h3>
+          <div class="entry-meta"><span class="author">By rajat5</span><time datetime="2026-12-11">December 11, 2026</time></div>
+          <div class="entry-summary"><p>This is my main Studio in Vienna where all the final touches and finishing of the tracks happen like Equalising,</p></div>
+          <a class="more-link" href="https://rajjubaba.com/my-main-studio/">Continue reading<span class="visually-hidden">My main Studio</span><span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </li>
+        <li class="post">
+          <h3 class="entry-title"><a href="https://rajjubaba.com/im-playing-in-munich/">I’m playing in Munich</a></h3>
+          <div class="entry-meta"><span class="author">By rajat5</span><time datetime="2024-11-06">November 6, 2024</time></div>
+          <div class="entry-summary"><p>See you on 16th November in Munich 🙏</p></div>
+        </li>
+        <li class="post">
+          <span class="sticky-label">Featured</span>
+          <h3 class="entry-title"><a href="https://rajjubaba.com/studio-upgrade/">Home Studio Upgrade</a></h3>
+          <div class="entry-meta"><span class="author">By rajat5</span><time datetime="2024-09-16">September 16, 2024</time></div>
+          <div class="entry-summary"><p>This year I have been busy upgrading my guitar &amp; music production studio. I bought new acoustic treatments like carpets,</p></div>
+          <a class="more-link" href="https://rajjubaba.com/studio-upgrade/">Continue reading<span class="visually-hidden">Home Studio Upgrade</span><span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </li>
+      </ul>
+      <div class="section__cta"><a class="button" href="https://rajjubaba.com/blog/">View All</a></div>
+    </div>
+  </section>
+
+  <!-- #coffee – product "Buy me a coffee", word for word -->
+  <section class="section coffee" id="coffee" aria-labelledby="coffee-title">
+    <div class="section-heading"><h2 id="coffee-title">Buy me a coffee</h2></div>
+    <div class="section__inner coffee__grid">
+      <img class="coffee__image" src="https://rajjubaba.com/wp-content/uploads/2024/09/Screenshot_2023-09-05_at_7.00.35_PM-300x266.webp" width="300" height="266" alt="" loading="lazy" decoding="async">
+      <div><p>To support me on my journey, you can buy me a cup of coffee or chai. Thank you 🙂</p>
+      <div class="section__cta"><a class="button" href="https://rajjubaba.com/product/buy-me-a-coffee/">Buy me a coffee</a></div></div>
+    </div>
+  </section>
+
+  <!-- #contact – /contact/ word for word; fields as its WPForms form.
+       Submit opens the visitor's email app. Live-site step: place WPForms form 157 here. -->
+  <section class="section section--band contact" id="contact" aria-labelledby="contact-title">
+    <div class="section-heading"><h2 id="contact-title">Send me a message</h2></div>
+    <div class="section__inner prose">
+      <p>Just say hello or send me a hug ❤️</p>
+      <p>For professional booking queries, please send the event details, dates and your website/ social media details etc. Alternatively my email is <a href="https://rajjubaba.com/contact/" id="email-link">boom(at)rajjubaba.com</a>. You can also write me on Telegram <a href="https://t.me/Rajjubabaom" target="_blank" rel="noopener">@Rajjubabaom</a></p>
+      <ul class="buttons">
+        <li><a class="button button--outline" href="https://soundcloud.com/rajjubaba" target="_blank" rel="noopener">Soundcloud</a></li>
+        <li><a class="button button--outline" href="https://www.youtube.com/rajubabamusic" target="_blank" rel="noopener">Youtube</a></li>
+        <li><a class="button button--outline" href="https://open.spotify.com/artist/3LKxDNyPHqycPm7RIgaqxs" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a class="button button--outline" href="https://www.instagram.com/rajjubabaom/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="button button--outline" href="https://www.facebook.com/RajjuBabaOm" target="_blank" rel="noopener">facebook</a></li>
+      </ul>
+
+      <form id="contact-form" method="post" action="https://rajjubaba.com/contact/" novalidate>
+        <div class="wpforms-field">
+          <label for="cf-name">Name <span>*</span></label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          <p class="field-error" id="cf-name-err" hidden></p>
+        </div>
+        <div class="wpforms-field">
+          <label for="cf-email">Email <span>*</span></label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" spellcheck="false" required>
+          <p class="field-error" id="cf-email-err" hidden></p>
+        </div>
+        <div class="wpforms-field">
+          <label for="cf-message">Comment or Message <span>*</span></label>
+          <textarea id="cf-message" name="message" required></textarea>
+          <p class="field-error" id="cf-message-err" hidden></p>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="wpforms-submit" type="submit">Submit</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER – the theme's footer line, exactly as on the live site -->
+<footer class="site-footer" id="colophon">
+  <div class="site-info">Copyright © <span id="year">2026</span> <a href="https://rajjubaba.com/">Rajju Baba</a>. All Rights Reserved. | Chique Music&nbsp;by&nbsp;<a href="https://catchthemes.com/" target="_blank" rel="noopener">Catch Themes</a></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var SITE = /(^|\.)rajjubaba\.com$/.test(location.hostname) ? "" : "https://rajjubaba.com";
+  var DESKTOP = window.matchMedia("(min-width: 1024px)");
+  var RING = '<span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var decoder = document.createElement("textarea");
+  function decode(h) { decoder.innerHTML = h || ""; return decoder.value; }
+  function text(h) { return (new DOMParser().parseFromString(h || "", "text/html").body.textContent || "").replace(/\s+/g, " ").trim(); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  function getJSON(url) {
+    var ctrl = "AbortController" in window ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    return fetch(url, { credentials: SITE ? "omit" : "same-origin", signal: ctrl && ctrl.signal })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .finally(function () { if (t) clearTimeout(t); });
+  }
+
+  /* 1. Menu */
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("site-navigation");
+  var behind = [document.getElementById("main"), document.querySelector(".site-footer")];
+  function setMenu(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+    behind.forEach(function (el) { if (el) el.inert = open; });
+    if (open) { var a = DESKTOP.matches ? nav.querySelector("a") : nav.querySelector("input"); if (a) a.focus(); }
+  }
+  toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
+  document.getElementById("masthead").addEventListener("click", function (e) {
+    if (e.target.closest("a") && !DESKTOP.matches && nav.classList.contains("is-open")) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); } });
+  function onBp(e) { if (e.matches) setMenu(false); }
+  if (DESKTOP.addEventListener) DESKTOP.addEventListener("change", onBp); else if (DESKTOP.addListener) DESKTOP.addListener(onBp);
+
+  /* 2. Section strip (mobile) + current item follows the visible section */
+  var strip = document.getElementById("section-nav");
+  document.querySelectorAll(".menu a[data-section]").forEach(function (a) { strip.appendChild(a.cloneNode(true)); });
+  var links = Array.prototype.slice.call(document.querySelectorAll(".menu a[data-section], .section-nav a"));
+  function mark(id) {
+    links.forEach(function (a) {
+      var on = a.dataset.section === id;
+      a.classList.toggle("is-current", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      if (on && a.parentElement === strip) strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); }); }, { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach(function (a) { var s = document.getElementById(a.dataset.section); if (s) io.observe(s); });
+  }
+  mark((location.hash || "#home").slice(1));
+
+  /* 3. YouTube loads on click */
+  document.querySelectorAll(".video[data-video-id]").forEach(function (box) {
+    var img = box.querySelector("img");
+    img.addEventListener("error", function () { img.removeAttribute("srcset"); img.src = "https://i.ytimg.com/vi/" + box.dataset.videoId + "/hqdefault.jpg"; }, { once: true });
+    box.querySelector(".video__play").addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(box.dataset.videoId) + "?autoplay=1&rel=0";
+      f.title = box.querySelector(".video__title").textContent.trim();
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      box.replaceChildren(f); f.focus();
+    });
+  });
+
+  /* 4. Live shop */
+  var productList = document.getElementById("product-list");
+  function price(p) {
+    var pr = p.prices || {}; if (pr.price == null) return "";
+    var minor = pr.currency_minor_unit != null ? Number(pr.currency_minor_unit) : 2;
+    var parts = (Number(pr.price) / Math.pow(10, minor)).toFixed(minor).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, pr.currency_thousand_separator || "");
+    return (pr.currency_prefix || "") + parts.join(pr.currency_decimal_separator || ".") + (pr.currency_suffix || "");
+  }
+  function isSupport(p) { return p.slug === "buy-me-a-coffee" || (p.categories || []).some(function (c) { return /payments|donation/i.test(c.name || ""); }); }
+  function productCard(p) {
+    var url = safeUrl(p.permalink), name = decode(p.name);
+    var img = p.images && p.images[0] ? safeUrl(p.images[0].thumbnail || p.images[0].src) : "";
+    var atc = p.add_to_cart || {};
+    return '<li class="product"><a class="product__link" href="' + esc(url) + '">' +
+      (img ? '<img src="' + esc(img) + '" width="300" height="300" alt="' + esc(name) + '" loading="lazy" decoding="async">' : "") +
+      "<h3>" + esc(name) + '</h3><span class="price">' + esc(price(p)) + "</span></a>" +
+      '<a class="button" href="https://rajjubaba.com/shop/?add-to-cart=' + esc(p.id) + '" data-product-id="' + esc(p.id) + '" aria-label="' + esc(decode(atc.description) || "Add to cart") + '">' + esc(decode(atc.text) || "Add to cart") + "</a></li>";
+  }
+  function loadProducts() {
+    productList.setAttribute("aria-busy", "true");
+    getJSON(SITE + "/wp-json/wc/store/v1/products?per_page=8&orderby=date&order=desc")
+      .then(function (items) { var l = (items || []).filter(function (p) { return !isSupport(p); }).slice(0, 4); if (l.length) productList.innerHTML = l.map(productCard).join(""); })
+      .catch(function () {}).finally(function () { productList.removeAttribute("aria-busy"); });
+  }
+
+  /* 5. Live posts – as the theme lists them */
+  var postList = document.getElementById("post-list");
+  var dateFmt = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
+  function postCard(p) {
+    var url = safeUrl(p.link), title = text(p.title && p.title.rendered);
+    var doc = new DOMParser().parseFromString((p.excerpt && p.excerpt.rendered) || "", "text/html");
+    var hasMore = !!doc.querySelector(".more-link");
+    doc.querySelectorAll(".more-button, .more-link").forEach(function (n) { n.remove(); });
+    var excerpt = (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+    var author = p._embedded && p._embedded.author && p._embedded.author[0] && p._embedded.author[0].name;
+    var d = new Date(p.date);
+    return '<li class="post">' + (p.sticky ? '<span class="sticky-label">Featured</span>' : "") +
+      '<h3 class="entry-title"><a href="' + esc(url) + '">' + esc(title) + "</a></h3>" +
+      '<div class="entry-meta">' + (author ? '<span class="author">By ' + esc(author) + "</span>" : "") +
+      '<time datetime="' + esc(p.date) + '">' + esc(isNaN(d) ? "" : dateFmt.format(d)) + "</time></div>" +
+      '<div class="entry-summary"><p>' + esc(excerpt) + "</p></div>" +
+      (hasMore ? '<a class="more-link" href="' + esc(url) + '">Continue reading<span class="visually-hidden">' + esc(title) + "</span>" + RING + "</a>" : "") +
+      "</li>";
+  }
+  function loadPosts() {
+    postList.setAttribute("aria-busy", "true");
+    getJSON(SITE + "/wp-json/wp/v2/posts?per_page=3&_embed=author")
+      .then(function (items) { if (items && items.length) postList.innerHTML = items.map(postCard).join(""); })
+      .catch(function () {}).finally(function () { postList.removeAttribute("aria-busy"); });
+  }
+  function whenNear(el, fn) {
+    if (!("IntersectionObserver" in window)) return fn();
+    var ob = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { ob.disconnect(); fn(); } }, { rootMargin: "800px 0px" });
+    ob.observe(el);
+  }
+  whenNear(productList, loadProducts);
+  whenNear(postList, loadPosts);
+
+  /* Cart: count in the header + add to cart without leaving the page
+     (WooCommerce's own AJAX endpoint, as on /shop/). Same-origin only;
+     elsewhere the link falls back to /shop/?add-to-cart=ID. */
+  var countEl = document.getElementById("cart-count");
+  function setCount(n) {
+    countEl.textContent = n; countEl.hidden = !(n > 0);
+    countEl.parentElement.setAttribute("aria-label", n > 0 ? "Cart, " + n + " item" + (n > 1 ? "s" : "") : "Cart");
+  }
+  if (!SITE) getJSON("/wp-json/wc/store/v1/cart").then(function (c) { setCount(c.items_count || 0); }).catch(function () {});
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("a.button[data-product-id]");
+    if (!btn || SITE) return;
+    e.preventDefault();
+    if (btn.classList.contains("loading")) return;
+    btn.classList.add("loading"); btn.setAttribute("aria-busy", "true");
+    var body = new FormData(); body.append("product_id", btn.dataset.productId); body.append("quantity", "1");
+    fetch("/?wc-ajax=add_to_cart", { method: "POST", body: body, credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || res.error) { location.href = btn.href; return; }
+        btn.classList.add("added");
+        if (!btn.parentElement.querySelector(".added_to_cart")) btn.insertAdjacentHTML("afterend", '<a href="https://rajjubaba.com/cart/" class="added_to_cart">View cart</a>');
+        return getJSON("/wp-json/wc/store/v1/cart").then(function (c) { setCount(c.items_count || 0); });
+      })
+      .catch(function () { location.href = btn.href; })
+      .finally(function () { btn.classList.remove("loading"); btn.removeAttribute("aria-busy"); });
+  });
+
+  /* 6. Contact form → email app; error texts = WPForms defaults */
+  var EMAIL = "boom" + "@" + "rajjubaba.com";
+  var form = document.getElementById("contact-form");
+  function f(k) { return form.elements.namedItem(k); }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (f("website").value) return;
+    var first = null;
+    ["name", "email", "message"].forEach(function (k) {
+      var el = f(k), v = el.value.trim(), err = document.getElementById("cf-" + k + "-err");
+      var msg = !v ? "This field is required." : (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) ? "Please enter a valid email address." : "";
+      err.textContent = msg; err.hidden = !msg;
+      if (msg) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", err.id); if (!first) first = el; }
+      else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
+    });
+    if (first) { first.focus(); return; }
+    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Send me a message") +
+      "&body=" + encodeURIComponent(f("message").value.trim() + "\n\n" + f("name").value.trim() + " – " + f("email").value.trim());
+  });
+  form.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.getAttribute("aria-invalid") === "true" && el.value.trim()) {
+      el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby");
+      var err = document.getElementById(el.id + "-err"); if (err) { err.hidden = true; err.textContent = ""; }
+    }
+  });
+
+  /* Reveal sections as they scroll in */
+  var revealEls = document.querySelectorAll(".section-heading, .section__inner > *, .about__grid > *, .coffee__grid > *");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); ro.unobserve(en.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
+    revealEls.forEach(function (el) { el.classList.add("reveal"); ro.observe(el); });
+  }
+
+  /* 7. Email link (text stays as on the site) + year */
+  document.getElementById("email-link").href = "mailto:" + EMAIL;
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
