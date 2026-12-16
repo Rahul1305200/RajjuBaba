@@ -1,0 +1,155 @@
+# Rajjubaba.com homepage – Elementor build guide
+
+Approved design: https://rahul1305200.github.io/RajjuBaba/
+Build it as a **new draft page**. Take a full backup first. Set it as the homepage only after Rahul approves it.
+
+All text on the page is copied word for word from the live site. Copy it from the design, and don't rewrite anything.
+
+---
+
+## 0. Before you start
+
+**Page settings:** Page Layout = **Elementor Full Width**. This keeps the theme's sidebar header and footer.
+
+**Site Settings → Global Colors**
+
+| Name | Hex |
+|---|---|
+| Background | `#000000` |
+| Surface (cards, fields) | `#2D2D2D` |
+| Footer | `#1D1D1D` |
+| Heading | `#FFFFFF` |
+| Text | `#999999` |
+| Accent (amber) | `#F2B104` |
+| Button hover | `#6A6A6A` |
+| Price | `#958E09` |
+
+**Site Settings → Global Fonts** (same as the theme, don't change them)
+
+| Use | Font | Size (desktop / mobile) | Weight |
+|---|---|---|---|
+| Section title (H2) | Roboto Condensed | 39 / 32px, line-height 1.3 | 700 |
+| Post title (H3) | Roboto Condensed | 32 / 30px, line-height 1.4 | 700 |
+| Body | Open Sans | 18px, line-height 1.75 | 400 |
+| Meta (author, date) | Open Sans | 14px | 400 |
+| Buttons | Roboto Condensed | 18px, uppercase, letter-spacing 1px | 700 |
+| Hero name (H1) | Titillium Web | 92 / 40px, uppercase | 700 |
+
+**Spacing scale.** Use only these values: **8 · 16 · 24 · 32 · 48 · 64 · 96px**.
+
+- Every section: padding **96px top and bottom** on desktop, **64px** on tablet and mobile.
+- Section title to content: **48px** desktop, **32px** mobile.
+- Content width: **940px**. Paragraphs max **680px**.
+
+**Section order and CSS IDs** (Advanced → CSS ID)
+
+`home` · `about` · `music` · `shop` · `tour` · `coffee` · `contact`
+
+---
+
+## 1. Hero – `#home`
+
+- **Container:** min-height 100vh (mobile: 100vh minus the header). Background image `cropped-Rajju-Baba-portrait-1.png`. Position: desktop center right, mobile top center.
+- **Background overlay:**
+  - Desktop: gradient left → right, `rgba(0,0,0,.88)` → transparent at 65%.
+  - Mobile: gradient top → bottom, transparent → `rgba(0,0,0,.85)`.
+- **Motion Effects:** Background → Ken Burns ON, zoom in, 24s.
+- **Content:** left on desktop (padding-left 7%); centred at the bottom on mobile.
+  - Heading H1: **Rajju Baba**
+  - Text: **Psychedelic Trance Producer**
+  - Text, italic: **Psytrance, Darkpsy & Hitech / Hightech trance**
+  - Link: **New Track 'Trance Devotion' with 4K Visuals** → `#music`, with the amber ring arrow (see 9).
+- **Entrance animation:** Fade In Up, 0.9s, each item delayed 0.1s more than the one before.
+- **Scroll cue:** the animated mouse icon + "SCROLL" (Open Sans 12px, letter-spacing 2px) → `#about`. Use a Lottie or Icon widget, or the custom HTML from the design.
+
+## 2. About – `#about`
+
+- Heading H2: **About**, centred.
+- 2 columns on desktop (380px image | text, gap 64px). Stacked on mobile.
+- **Image:** `Rajju-Baba-Avalogo-dark` (765×1024).
+- **Text Editor:** the full /about/ paragraph, exactly as on the site.
+- **Text, italic:** Psytrance, Darkpsy & Hitech / Hightech trance
+- **Link:** **Read more** → /about/ (amber ring arrow).
+
+## 3. Latest Music – `#music`
+
+- Section background: gradient `#0B0B0B` → `#111111`.
+- Heading H2: **New Track 'Trance Devotion' with 4K Visuals**
+- **Text:** the post's first paragraph (with the TAS link), max 680px, centred.
+- **Video widget:** YouTube `y1fW9pGTWDA`, Image Overlay ON, Lazy Load ON. Margin 48px top, 32px bottom. Box-shadow `0 30px 80px rgba(0,0,0,.6)`, radius 6px.
+- **3 Buttons in one row, centred, gap 16px:** Soundcloud · Spotify · Apple Music. Use the post's links and the Outline style (see 9).
+
+## 4. Buy my Music – `#shop`
+
+- Heading H2: **Buy my Music**
+- **Products widget (WooCommerce):**
+  - Query: Latest. Exclude category "Payments and Donations".
+  - 4 products. Columns 4 on desktop (≥1200px), 2 below.
+  - Gap 48px × 24px on desktop, 32px × 16px on mobile.
+  - Card background `#2D2D2D`, image 1:1, title and price centred and underlined.
+- **Button:** **Visit Shop** → /shop/, centred, 48px above.
+
+## 5. Tour dates & Blog – `#tour`
+
+- Section background: gradient `#0B0B0B` → `#111111`.
+- Heading H2: **Tour dates & Blog**
+- **Posts widget:** Skin Classic, 3 posts, 1 column, no image.
+  - Show title, author, date, excerpt and **Continue reading**.
+  - Card: background `rgba(255,255,255,.025)`, border 1px `rgba(255,255,255,.1)`, radius 6px, padding 48px (mobile 32px), gap 32px.
+  - Sticky posts show the **FEATURED** label: amber, Roboto Condensed 14px 600 uppercase.
+- **Button:** **View All** → /blog/
+
+## 6. Buy me a coffee – `#coffee`
+
+- Heading H2: **Buy me a coffee**
+- 2 columns on desktop (300px image | text, gap 64px). Stacked and centred on mobile.
+- **Image:** the product image. Radius 6px, shadow `0 20px 50px rgba(0,0,0,.5)`.
+- **Text:** To support me on my journey, you can buy me a cup of coffee or chai. Thank you 🙂
+- **Button:** **Buy me a coffee** → /product/buy-me-a-coffee/
+
+## 7. Contact – `#contact`
+
+- Section background: gradient `#0B0B0B` → `#111111`.
+- Heading H2: **Send me a message**
+- **Text:** both paragraphs from /contact/, exactly as written.
+- **5 Outline buttons, gap 16px:** Soundcloud · Youtube · Spotify · Instagram · facebook.
+- **Form:** the existing **WPForms form ID 157** (shortcode `[wpforms id="157"]`), so messages still reach the inbox.
+
+## 8. Header and menu
+
+- **Desktop:** keep the theme's sidebar. Menu (Appearance → Menus), using Custom Links so they work from every page:
+  - Home `/#home`
+  - About `/#about`
+  - Latest Music `/#music`
+  - Buy my Music `/#shop`
+  - Cart `/cart/`
+  - Tour dates & Blog `/#tour`
+  - Buy me a coffee `/#coffee`
+  - Contact `/#contact`
+- **Mobile (brief: "Sticky header/menu on mobile that stays visible while scrolling"):**
+  - Sticky top bar, 80px: site title + cart icon + search icon.
+  - Under it, a sticky strip of the 7 section links (46px tall, swipe sideways, Titillium Web 15px 600). The current section is amber with a 2px underline.
+  - Elementor Pro: build the header in Theme Builder with Sticky = Top. Without Pro: add the strip with the custom HTML/CSS from the design.
+
+## 9. Hover effects (apply everywhere)
+
+| Element | Normal | Hover |
+|---|---|---|
+| Button (solid) | Amber bg, `#020202` text, radius 32px, padding 14px 41px | Fills `#6A6A6A` from the left over 0.35s, white text. Press: scale 0.97 |
+| Button (outline) | Transparent bg, 2px amber border, amber text | Fills `#222` from the left, border removed |
+| Shop card | Image scale 1 | Card lifts 6px with shadow `0 18px 40px rgba(0,0,0,.55)`. Image zooms to 1.05 (0.5s). On desktop, Add to cart slides up 12px and fades in |
+| Blog card | Border `rgba(255,255,255,.1)` | Border `rgba(242,177,4,.6)`, background `rgba(255,255,255,.04)` |
+| "Continue reading" / "Read more" | White text, 40px amber ring, › | Text turns amber; › moves 3px right |
+| Menu link | White | Amber, with a 2px amber underline sliding in from the left (0.3s) |
+| Video | Thumbnail brightness 0.82 | Brightness 1, scale 1.02. Play button scale 1.12, red |
+
+Scroll reveal: each block fades up 24px over 0.8s as it enters the screen (Motion Effects → Entrance: Fade In Up).
+Turn all motion off for "reduce motion" users. Elementor does this when "Reduce Motion" is respected in Site Settings.
+
+## 10. Check before handing over
+
+- Test at 360, 414, 768, 1024 and 1440px: no sideways scroll, and every button stays on one line.
+- On mobile, the header and section strip stay visible while scrolling.
+- Menu links work from the Shop and Blog pages (`/#section`).
+- A new product or post appears automatically.
+- Images are served as WebP (Converter for Media plugin).
