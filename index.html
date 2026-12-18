@@ -59,8 +59,7 @@
   }
 </script>
 
-<link rel="preload" as="image" media="(max-width: 767px)" href="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-666x937.png" fetchpriority="high">
-<link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w, https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w" imagesizes="(min-width: 1024px) calc(100vw - 250px), 100vw" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w, https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w" imagesizes="(max-width: 767px) 167vw, (min-width: 1024px) calc(100vw - 250px), 100vw" fetchpriority="high">
 
 <style>
 /* ============================================================================
@@ -391,9 +390,9 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* ---------- Mobile fixes ---------- */
 @media (max-width: 767px) {
-  /* Hero: face in the top half, text in the bottom third */
-  .custom-header { padding: 60px 20px 104px; }
-  .custom-header__media img { object-position: 62% 0%; }
+  /* Hero: full photo in a 4:5 frame, so both arms stay in view */
+  .custom-header { min-height: 0; height: auto; aspect-ratio: 4 / 5; max-height: calc(100svh - 126px); padding: 60px 20px 104px; }
+  .custom-header__media img { object-position: 93% 20%; animation: none; }
   .scroll-down { bottom: 16px; gap: 6px; }
   .scroll-down .mouse { width: 20px; height: 30px; }
 }
@@ -611,11 +610,10 @@ button, input, textarea { font: inherit; color: inherit; }
   <!-- #home – header photo; name kept as a hidden h1 for search engines and screen readers -->
   <section class="custom-header" id="home" aria-labelledby="hero-title">
     <picture class="custom-header__media">
-      <source media="(max-width: 767px)" srcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-666x937.png">
       <img src="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png"
            srcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w,
                    https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w"
-           sizes="(min-width: 1024px) calc(100vw - 250px), 100vw"
+           sizes="(max-width: 767px) 167vw, (min-width: 1024px) calc(100vw - 250px), 100vw"
            width="1253" height="937" alt="Rajju Baba" fetchpriority="high" decoding="async">
     </picture>
     <div class="custom-header__content">
@@ -663,9 +661,9 @@ button, input, textarea { font: inherit; color: inherit; }
         </button>
       </div>
       <ul class="buttons">
-        <li><a class="button button--outline" href="https://soundcloud.com/rajjubaba/trance-devotion-spiritual-hitech-psytrance" target="_blank" rel="noopener">Soundcloud</a></li>
-        <li><a class="button button--outline" href="https://open.spotify.com/track/4c9MReeHjBdLIp5PQpkwtz?si=de812d389eff4ecd" target="_blank" rel="noopener">Spotify</a></li>
-        <li><a class="button button--outline" href="https://music.apple.com/ke/album/trance-devotion/1721260752?i=1721260753" target="_blank" rel="noopener">Apple Music</a></li>
+        <li><a class="button button--outline" href="https://soundcloud.com/rajjubaba" target="_blank" rel="noopener">Soundcloud</a></li>
+        <li><a class="button button--outline" href="https://open.spotify.com/artist/3LKxDNyPHqycPm7RIgaqxs" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a class="button button--outline" href="https://music.apple.com/artist/rajju-baba/1456184709" target="_blank" rel="noopener">Apple Music</a></li>
       </ul>
     </div>
   </section>
