@@ -393,6 +393,7 @@ button, input, textarea { font: inherit; color: inherit; }
   /* Hero: full photo in a 4:5 frame, so both arms stay in view */
   .custom-header { min-height: 0; height: auto; aspect-ratio: 4 / 5; max-height: calc(100svh - 126px); padding: 60px 20px 104px; }
   .custom-header__media img { object-position: 93% 20%; animation: none; }
+  .custom-header::before { background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.3) 100%); }
   .scroll-down { bottom: 16px; gap: 6px; }
   .scroll-down .mouse { width: 20px; height: 30px; }
 }
