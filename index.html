@@ -59,7 +59,8 @@
   }
 </script>
 
-<link rel="preload" as="image" imagesrcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w, https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w" imagesizes="(max-width: 767px) 167vw, (min-width: 1024px) calc(100vw - 250px), 100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 767px) and (orientation: portrait)" href="hero-phone.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 768px), (orientation: landscape)" imagesrcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w, https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w" imagesizes="(max-width: 767px) 167vw, (min-width: 1024px) calc(100vw - 250px), 100vw" fetchpriority="high">
 
 <style>
 /* ============================================================================
@@ -390,12 +391,15 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* ---------- Mobile fixes ---------- */
 @media (max-width: 767px) {
-  /* Hero: full photo in a 4:5 frame, so both arms stay in view */
-  .custom-header { min-height: 0; height: auto; aspect-ratio: 4 / 5; max-height: calc(100svh - 126px); padding: 60px 20px 104px; }
+  /* Hero: full screen height; the tall photo (hero-phone.webp) keeps both arms in view */
+  .custom-header { padding: 60px 20px 104px; }
   .custom-header__media img { object-position: 93% 20%; animation: none; }
   .custom-header::before { background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.3) 100%); }
   .scroll-down { bottom: 16px; gap: 6px; }
   .scroll-down .mouse { width: 20px; height: 30px; }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .custom-header__media img { object-position: 50% 100%; }
 }
 @media (max-width: 600px) {
   /* Shop: two narrow cards – keep "Add to cart" on one line */
@@ -611,6 +615,7 @@ button, input, textarea { font: inherit; color: inherit; }
   <!-- #home – header photo; name kept as a hidden h1 for search engines and screen readers -->
   <section class="custom-header" id="home" aria-labelledby="hero-title">
     <picture class="custom-header__media">
+      <source media="(max-width: 767px) and (orientation: portrait)" srcset="hero-phone.webp" type="image/webp" width="750" height="1837">
       <img src="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png"
            srcset="https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1-1024x766.png 1024w,
                    https://rajjubaba.com/wp-content/uploads/2026/12/cropped-Rajju-Baba-portrait-1.png 1253w"
